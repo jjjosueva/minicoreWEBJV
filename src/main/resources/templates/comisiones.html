@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Comisiones</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f9f9f9;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        form {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        label {
+            margin-right: 10px;
+        }
+        input, select, button {
+            padding: 5px;
+            margin: 5px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            margin-top: 15px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background: #eee;
+        }
+    </style>
+</head>
+<body>
+<h1>Gestión de Comisiones</h1>
+
+<!-- FORMULARIO NUEVA VENTA -->
+<h2>Agregar Venta</h2>
+<form action="/agregar-venta" method="post">
+    <label>Fecha:</label>
+    <input type="date" name="fecha" required>
+    <label>Cantidad:</label>
+    <input type="number" name="cantidad" step="0.01" required>
+    <label>Vendedor:</label>
+    <select name="vendedorId" required>
+        <option th:each="v : ${vendedores}" th:value="${v.id}" th:text="${v.nombre}"></option>
+    </select>
+    <button type="submit">Agregar Venta</button>
+</form>
+
+<!-- TABLA DE VENTAS -->
+<h2>Ventas Registradas</h2>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Vendedor</th>
+        <th>Fecha</th>
+        <th>Cantidad</th>
+    </tr>
+    <tr th:each="v : ${ventas}">
+        <td th:text="${v.id}"></td>
+        <td th:text="${v.vendedor.nombre}"></td>
+        <td th:text="${v.fecha}"></td>
+        <td th:text="${v.cantidad}"></td>
+    </tr>
+</table>
+
+<!-- FORMULARIO COMISIONES -->
+<h2>Calcular Comisiones</h2>
+<form action="/calcular" method="post">
+    <label>Desde:</label>
+    <input type="date" name="desde" required>
+    <label>Hasta:</label>
+    <input type="date" name="hasta" required>
+    <button type="submit">Calcular</button>
+</form>
+
+<!-- RESULTADO -->
+<div th:if="${resultado != null}">
+    <h2>Resultado de Comisiones</h2>
+    <table>
+        <tr>
+            <th>Vendedor</th>
+            <th>Comisión</th>
+        </tr>
+        <tr th:each="entry : ${resultado}">
+            <td th:text="${entry.key}"></td>
+            <td th:text="${#numbers.formatDecimal(entry.value, 1, 2)}"></td>
+        </tr>
+    </table>
+</div>
+</body>
+</html>
